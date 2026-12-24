@@ -1,0 +1,158 @@
+{
+  "datasets": [
+    {
+      "name": "09e97af4",
+      "displayName": "Gold Forex Rates Ranked by Exchange Value",
+      "queryLines": [
+        "SELECT * \r\n",
+        "FROM main.prod_fx_gold.latest_fx_summary \r\n",
+        "ORDER BY exchange_rate DESC;"
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "name": "90624e5c",
+      "displayName": "Untitled page",
+      "layout": [
+        {
+          "widget": {
+            "name": "7ed166ba",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "09e97af4",
+                  "fields": [
+                    {
+                      "name": "strength_vs_usd",
+                      "expression": "`strength_vs_usd`"
+                    },
+                    {
+                      "name": "target_currency",
+                      "expression": "`target_currency`"
+                    },
+                    {
+                      "name": "sum(exchange_rate)",
+                      "expression": "SUM(`exchange_rate`)"
+                    }
+                  ],
+                  "disaggregated": false
+                }
+              }
+            ],
+            "spec": {
+              "version": 3,
+              "widgetType": "bar",
+              "encodings": {
+                "x": {
+                  "fieldName": "target_currency",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                },
+                "y": {
+                  "fieldName": "sum(exchange_rate)",
+                  "scale": {
+                    "type": "quantitative"
+                  }
+                },
+                "color": {
+                  "fieldName": "strength_vs_usd",
+                  "scale": {
+                    "type": "categorical"
+                  }
+                }
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 0,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        },
+        {
+          "widget": {
+            "name": "fde73fa9",
+            "queries": [
+              {
+                "name": "main_query",
+                "query": {
+                  "datasetName": "09e97af4",
+                  "fields": [
+                    {
+                      "name": "base_currency",
+                      "expression": "`base_currency`"
+                    },
+                    {
+                      "name": "target_currency",
+                      "expression": "`target_currency`"
+                    },
+                    {
+                      "name": "exchange_rate",
+                      "expression": "`exchange_rate`"
+                    },
+                    {
+                      "name": "rate_date",
+                      "expression": "`rate_date`"
+                    },
+                    {
+                      "name": "strength_vs_usd",
+                      "expression": "`strength_vs_usd`"
+                    }
+                  ],
+                  "disaggregated": true
+                }
+              }
+            ],
+            "spec": {
+              "version": 2,
+              "widgetType": "table",
+              "encodings": {
+                "columns": [
+                  {
+                    "fieldName": "base_currency"
+                  },
+                  {
+                    "fieldName": "target_currency"
+                  },
+                  {
+                    "fieldName": "exchange_rate"
+                  },
+                  {
+                    "fieldName": "rate_date"
+                  },
+                  {
+                    "fieldName": "strength_vs_usd"
+                  }
+                ]
+              },
+              "data": {
+                "queryName": "main_query"
+              }
+            }
+          },
+          "position": {
+            "x": 6,
+            "y": 0,
+            "width": 6,
+            "height": 6
+          }
+        }
+      ],
+      "pageType": "PAGE_TYPE_CANVAS",
+      "layoutVersion": "GRID_V1"
+    }
+  ],
+  "uiSettings": {
+    "theme": {
+      "widgetHeaderAlignment": "ALIGNMENT_UNSPECIFIED"
+    },
+    "applyModeEnabled": false
+  }
+}
