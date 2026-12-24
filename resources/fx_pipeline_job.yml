@@ -10,7 +10,7 @@ resources:
       tasks:
         - task_key: bronze_ingest
           notebook_task:
-            notebook_path: ../notebooks/01_bronze_ingest.py
+            notebook_path: ../notebooks/01_bronze_ingest.ipynb
             base_parameters:
               catalog_name: ${var.catalog_name}
               schema_prefix: ${var.schema_prefix}
@@ -19,7 +19,7 @@ resources:
           depends_on:
             - task_key: bronze_ingest
           notebook_task:
-            notebook_path: ../notebooks/02_silver_clean.py
+            notebook_path: ../notebooks/02_silver_clean.ipynb
             base_parameters:
               catalog_name: ${var.catalog_name}
               schema_prefix: ${var.schema_prefix}
@@ -28,7 +28,7 @@ resources:
           depends_on:
             - task_key: silver_clean
           notebook_task:
-            notebook_path: ../notebooks/03_gold_summary.py
+            notebook_path: ../notebooks/03_gold_summary.ipynb
             base_parameters:
               catalog_name: ${var.catalog_name}
               schema_prefix: ${var.schema_prefix}
